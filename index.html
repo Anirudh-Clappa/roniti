@@ -539,7 +539,7 @@ function render(){
    <div class="crumb">${crumb}</div>
    <div class="srch"><svg class="ic" viewBox="0 0 24 24"><path d="${P.search}"/></svg><input id="q" placeholder="Search outlets, BL no. or activities" oninput="srch(this.value)" onblur="setTimeout(()=>{const p=$('#sp');if(p)p.remove()},180)"></div>
    <div style="position:relative"><button class="ib" onclick="notif(event)" aria-label="Notifications">${ic('bell')}<span class="dot">4</span></button></div>
-   <div class="me hide-s"><span class="av">DM</span><div style="line-height:1.2;text-align:left"><b style="font-size:13px;display:block">Director (Marketing)</b><span class="xs mute">Corporate office</span></div></div>
+   <div class="me hide-s"><span class="av">A</span><b style="font-size:13px">Admin dashboard</b></div>
   </header>
   <main class="main"><div class="in" id="view">${VIEWS[S.v]()}</div></main>
  </div></div>`;
@@ -963,7 +963,7 @@ function readFiles(inp){
  [...inp.files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1000/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.7);PEND.push(d);$('#upv').insertAdjacentHTML('beforeend',`<img src="${d}">`)};im.src=r.result};r.readAsDataURL(f)});
 }
 function storePend(oid,act,cap){
- const ids=[];PEND.forEach(d=>{const k='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);UPIMG[k]=d;const id='p'+k;PH.push({id,o:oid,k,act,cap:cap||'Site update',date:iso(TODAY),src:'manual',by:'Director office upload'});ids.push(k)});PEND=[];return ids;
+ const ids=[];PEND.forEach(d=>{const k='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);UPIMG[k]=d;const id='p'+k;PH.push({id,o:oid,k,act,cap:cap||'Site update',date:iso(TODAY),src:'manual',by:'Portal upload'});ids.push(k)});PEND=[];return ids;
 }
 function actOpts(o,sel){const t=plan(o);return ['P','I','D'].map(p=>`<optgroup label="${PHASES[p]}">${t.filter(x=>x.ph===p).map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}
 function openUpdate(oid,aid){
